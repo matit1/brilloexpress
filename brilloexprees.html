@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brillo Express | Premium Car Detailing Medellín</title>
+    <!-- Iconos y Fuentes Premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --negro-absoluto: #050505;
+            --negro-premium: #0f0f0f;
+            --negro-tarjeta: #161616;
+            --dorado-principal: #d4af37;
+            --dorado-brillante: #f3e5ab;
+            --dorado-oscuro: #aa8617;
+            --blanco: #ffffff;
+            --gris-plata: #e0e0e0;
+            --gris-oscuro: #888888;
+            --gradiente-dorado: linear-gradient(135deg, #d4af37 0%, #aa8617 100%);
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--negro-absoluto);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            background-color: rgba(5, 5, 5, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--blanco);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--dorado-principal);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--gris-plata);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado-principal);
+        }
+
+        .btn-nav {
+            border: 1px solid var(--dorado-principal);
+            padding: 8px 18px;
+            border-radius: 3px;
+            transition: all 0.3s !important;
+        }
+
+        .btn-nav:hover {
+            background: var(--gradiente-dorado);
+            color: var(--negro-absoluto) !important;
+        }
+
+        /* --- HERO SECCIÓN --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(5,5,5,1)), url('https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            background: var(--gradiente-dorado);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--gris-plata);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .btn-dorado {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--gradiente-dorado);
+            color: var(--negro-absoluto);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            font-size: 14px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-dorado:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            background: var(--dorado-brillante);
+        }
+
+        /* --- SECCIONES REUTILIZABLES --- */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--blanco);
+        }
+
+        .section-title span {
+            color: var(--dorado-principal);
+        }
+
+        .subtitle {
+            color: var(--gris-oscuro);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* --- SERVICIOS CON IMÁGENES --- */
+        #servicios {
+            background-color: var(--negro-premium);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .servicio-card {
+            background-color: var(--negro-tarjeta);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dorado-principal);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Contenedor de Imagen de cada Servicio */
+        .servicio-img-wrapper {
+            position: relative;
+            height: 230px;
+            background-color: #222;
+            overflow: hidden;
+        }
+
+        .servicio-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .servicio-card:hover .servicio-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .servicio-icon {
+            position: absolute;
+            bottom: -25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            background: var(--gradiente-dorado);
+            color: var(--negro-absoluto);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .servicio-info {
+            padding: 40px 30px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .servicio-info h3 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            color: var(--gris-plata);
+        }
+
+        .servicio-info p {
+            color: var(--gris-oscuro);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-agendar-servicio {
+            background: transparent;
+            color: var(--dorado-principal);
+            border: 1px solid var(--dorado-principal);
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-agendar-servicio:hover {
+            background: var(--gradiente-dorado);
+            color: var(--negro-absoluto);
+        }
+
+        /* --- NUEVA SECCIÓN: GALERÍA TRABAJOS RECIENTES --- */
+        #galeria {
+            background-color: var(--negro-absoluto);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria-item {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: var(--negro-tarjeta);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            filter: grayscale(30%);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.4s ease;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid var(--dorado-principal);
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .galeria-overlay h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            color: var(--dorado-principal);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        /* --- NUEVA SECCIÓN: CÓMO LLEGAR / UBICACIÓN --- */
+        #ubicacion {
+            background-color: var(--negro-premium);
+        }
+
+        .ubicacion-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .ubicacion-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mapa-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .ubicacion-info h3 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--dorado-principal);
+        }
+
+        .ubicacion-info p {
+            color: var(--gris-plata);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .direccion-box {
+            background-color: var(--negro-tarjeta);
+            padding: 30px;
+            border-left: 4px solid var(--dorado-principal);
+            margin-bottom: 35px;
+        }
+
+        .direccion-box i {
+            color: var(--dorado-principal);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .direccion-box address {
+            font-style: normal;
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* --- FORMULARIO DE AGENDAMIENTO --- */
+        #contacto {
+            background-color: var(--negro-absoluto);
+        }
+
+        .contacto-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .contacto-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contacto-info h3 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: var(--dorado-principal);
+        }
+
+        .info-detalles .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            font-size: 22px;
+            color: var(--dorado-principal);
+            margin-right: 20px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .info-item span {
+            font-size: 1.05rem;
+            color: var(--gris-plata);
+        }
+
+        /* Redes Sociales */
+        .redes-sociales {
+            margin-top: 45px;
+        }
+
+        .redes-sociales h4 {
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 3px;
+            background-color: var(--negro-tarjeta);
+            color: var(--blanco);
+            text-decoration: none;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-icons a:hover {
+            background: var(--gradiente-dorado);
+            color: var(--negro-absoluto);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Formulario Estilizado */
+        .contacto-form {
+            background-color: var(--negro-premium);
+            padding: 50px;
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--dorado-principal);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--negro-absoluto);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--blanco);
+            border-radius: 4px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--dorado-principal);
+        }
+
+        /* Ajuste para el select (flecha dorada en algunos navegadores) */
+        .form-group select option {
+            background-color: var(--negro-premium);
+            color: var(--blanco);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #020202;
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            color: var(--gris-oscuro);
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE MENÚ --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Para mantener simplicidad */
+            .hero-content h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .contacto-form { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="container nav">
+            <a href="#home" class="logo">Brillo <span>Express</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#ubicacion">Cómo Llegar</a></li>
+                <li><a href="#contacto" class="btn-nav">Agendar Cita</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECCIÓN (PORTADA) -->
+    <section id="home">
+        <div class="container hero-content">
+            <h1>Estética Automotriz <span>Premium</span></h1>
+            <p>En Brillo Express redefinimos el aspecto de tu vehículo. Tecnología avanzada, pasión por los detalles y acabados de lujo en Medellín.</p>
+            <a href="#contacto" class="btn-dorado">Agendar un servicio ahora</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Servicios <span>Exclusivos</span></h2>
+                <p class="subtitle">Resultados perfectos para clientes exigentes</p>
+            </div>
+            
+            <div class="servicios-grid">
+                
+                <!-- Servicio 1: Nanocerámico -->
+                <div class="servicio-card">
+                    <div class="servicio-img-wrapper">
+                        <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL de abajo por la de tu foto -->
+                        <img src="https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?auto=format&fit=crop&q=80&w=600" alt="Protección Nanocerámica">
+                        <div class="servicio-icon"><i class="fa-solid fa-gem"></i></div>
+                    </div>
+                    <div class="servicio-info">
+                        <h3>Nanocerámico</h3>
+                        <p>Blindaje químico de alta resistencia. Protege la pintura contra rayos UV, imperfecciones menores y genera un efecto hidrofóbico con brillo de espejo cristalizado.</p>
+                        <button onclick="agendarServicio('nanoceramico')" class="btn-agendar-servicio">Agendar este servicio</button>
+                    </div>
+                </div>
+
+                <!-- Servicio 2: Lavado de Cojinería -->
+                <div class="servicio-card">
+                    <div class="servicio-img-wrapper">
+                        <!-- ESPACIO PARA TU IMAGEN -->
+                        <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?auto=format&fit=crop&q=80&w=600" alt="Lavado de Cojinería">
+                        <div class="servicio-icon"><i class="fa-solid fa-couch"></i></div>
+                    </div>
+                    <div class="servicio-info">
+                        <h3>Lavado de Cojinería</h3>
+                        <p>Desmontaje técnico o limpieza profunda in situ. Eliminamos manchas, bacterias y malos olores en interiores de cuero o tela usando vapor e inyección-extracción.</p>
+                        <button onclick="agendarServicio('cojineria')" class="btn-agendar-servicio">Agendar este servicio</button>
+                    </div>
+                </div>
+
+                <!-- Servicio 3: Lavado de Motor -->
+                <div class="servicio-card">
+                    <div class="servicio-img-wrapper">
+                        <!-- ESPACIO PARA TU IMAGEN -->
+                        <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=600" alt="Lavado de Motor">
+                        <div class="servicio-icon"><i class="fa-solid fa-car-battery"></i></div>
+                    </div>
+                    <div class="servicio-info">
+                        <h3>Lavado de Motor</h3>
+                        <p>Detallado de motor bajo estándares de seguridad estrictos. Limpieza dieléctrica y acondicionadores que previenen el resecamiento de mangueras y plásticos.</p>
+                        <button onclick="agendarServicio('motor')" class="btn-agendar-servicio">Agendar este servicio</button>
+                    </div>
+                </div>
+
+                <!-- Servicio 4: Latonería y Pintura -->
+                <div class="servicio-card">
+                    <div class="servicio-img-wrapper">
+                        <!-- ESPACIO PARA TU IMAGEN -->
+                        <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&q=80&w=600" alt="Latonería y Pintura">
+                        <div class="servicio-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                    </div>
+                    <div class="servicio-info">
+                        <h3>Latonería y Pintura</h3>
+                        <p>Restauración estética de colisiones y golpes. Cabina de pintura presurizada y laboratorio de colorimetría computarizado para un acabado idéntico al de fábrica.</p>
+                        <button onclick="agendarServicio('latoneria')" class="btn-agendar-servicio">Agendar este servicio</button>
+                    </div>
+                </div>
+
+                <!-- Servicio 5: Sacar Sumidos -->
+                <div class="servicio-card">
+                    <div class="servicio-img-wrapper">
+                        <!-- ESPACIO PARA TU IMAGEN -->
+                        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=600" alt="Sacar sumidos">
+                        <div class="servicio-icon"><i class="fa-solid fa-hammer"></i></div>
+                    </div>
+                    <div class="servicio-info">
+                        <h3>Sacar Sumidos (Varillaje)</h3>
+                        <p>Técnica milimétrica PDR para desvanecer abolladuras causadas por golpes o granizo. Retornamos la lámina a su estado original <strong>sin alterar ni dañar la pintura original</strong>.</p>
+                        <button onclick="agendarServicio('sumidos')" class="btn-agendar-servicio">Agendar este servicio</button>
+                    </div>
+                </div>
+
+                <!-- Servicio 6: Polarizado de Vidrios -->
+                <div class="servicio-card">
+                    <div class="servicio-img-wrapper">
+                        <!-- ESPACIO PARA TU IMAGEN -->
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=600" alt="Polarizado">
+                        <div class="servicio-icon"><i class="fa-solid fa-mask-ventilator"></i></div>
+                    </div>
+                    <div class="servicio-info">
+                        <h3>Polarizado de Vidrios</h3>
+                        <p>Películas de nanocerámica y carbono de última tecnología. Rechazo térmico de hasta el 99% de rayos infrarrojos, mejorando el confort interior y la seguridad.</p>
+                        <button onclick="agendarServicio('polarizado')" class="btn-agendar-servicio">Agendar este servicio</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA / TRABAJOS RECIENTES -->
+    <section id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestro <span>Trabajo</span></h2>
+                <p class="subtitle">Espacios listos para las fotos de tus mejores resultados</p>
+            </div>
+            
+            <div class="galeria-grid">
+                <!-- Foto 1 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&q=80&w=500" alt="Trabajo Brillo Express">
+                    <div class="galeria-overlay">
+                        <h4>Acabado Espejo</h4>
+                        <p>Tratamiento Cerámico Completo</p>
+                    </div>
+                </div>
+                <!-- Foto 2 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&q=80&w=500" alt="Trabajo Brillo Express">
+                    <div class="galeria-overlay">
+                        <h4>Corrección de Pintura</h4>
+                        <p>Eliminación de Micro-rayones</p>
+                    </div>
+                </div>
+                <!-- Foto 3 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=500" alt="Trabajo Brillo Express">
+                    <div class="galeria-overlay">
+                        <h4>Detallado de Interiores</h4>
+                        <p>Cojinería Renovada al 100%</p>
+                    </div>
+                </div>
+                <!-- Foto 4 -->
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&q=80&w=500" alt="Trabajo Brillo Express">
+                    <div class="galeria-overlay">
+                        <h4>Protección UV Cristal</h4>
+                        <p>Vidrios con Película de Seguridad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CÓMO LLEGAR (UBICACIÓN Y MAPA) -->
+    <section id="ubicacion">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Cómo <span>Llegar?</span></h2>
+                <p class="subtitle">Visítanos en nuestra sede principal</p>
+            </div>
+            
+            <div class="ubicacion-wrapper">
+                <div class="ubicacion-info">
+                    <h3>Sede Guayabal</h3>
+                    <p>Contamos con instalaciones equipadas con tecnología de punta y zonas de espera VIP cómodas para que dejes tu auto en las mejores manos de Medellín.</p>
+                    
+                    <div class="direccion-box">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <address>
+                            Cl. 30 #55-153, Guayabal,<br>
+                            Medellín, Antioquia, Colombia
+                        </address>
+                    </div>
+
+                    <!-- BOTÓN DIRECTO PARA ABRIR GPS (Google Maps móvil / Waze) -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=Cl.+30+%2355-153%2C+Medell%C3%ADn%2C+Guayabal%2C+Medell%C3%ADn%2C+Antioquia%2C+Colombia" 
+                       target="_blank" class="btn-dorado">
+                        <i class="fa-solid fa-location-arrow" style="margin-right: 10px;"></i> Iniciar GPS (Google Maps)
+                    </a>
+                </div>
+
+                <!-- MAPA DE GOOGLE INTEGRADO EN TIEMPO REAL -->
+                <div class="mapa-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.166432479417!2d-75.5815616!3d6.2417852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e442854930d075d%3A0x64cf517eef900b34!2sCl.%2030%20%2355-153%2C%20Medell%C3%ADn%2C%20Guayabal%2C%20Medell%C3%ADn%2C%20Antioquia!5e0!3m2!1ses!2sco!4v1710000000000!5m2!1ses!2sco" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO / AGENDAMIENTO -->
+    <section id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Agendar <span>Cita</span></h2>
+                <p class="subtitle">Reserva tu cupo exclusivo</p>
+            </div>
+            
+            <div class="contacto-wrapper">
+                <div class="contacto-info">
+                    <h3>Canales de Atención</h3>
+                    <p>Elige el día de tu preferencia. Si tienes dudas adicionales, puedes escribirnos o llamarnos directamente.</p>
+                    
+                    <div class="info-detalles">
+                        <!-- NÚMERO DE TELÉFONO -->
+                        <div class="info-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+57 313 667 4506 <!-- PON AQUÍ TU NÚMERO --></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>weimarhamilton@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <!-- ENLACES A REDES SOCIALES -->
+                    <div class="redes-sociales">
+                        <h4>Nuestra Comunidad</h4>
+                        <div class="social-icons">
+                            <!-- Agrega tus links dentro del href="" -->
+                            <a href="https://www.instagram.com/brillo.express/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/weimar.alvarez.2025?locale=es_LA" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO CON SELECCIÓN AUTOMÁTICA -->
+                <div class="contacto-form">
+                    <form action="#">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Teléfono de Contacto</label>
+                            <input type="tel" placeholder="Ej. 310 123 4567" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Servicio Requerido</label>
+                            <!-- El id="select-servicio" es controlado por el código de abajo -->
+                            <select id="select-servicio" required>
+                                <option value="">-- Selecciona un servicio --</option>
+                                <option value="nanoceramico">Nanocerámico</option>
+                                <option value="cojineria">Lavado de Cojinería</option>
+                                <option value="motor">Lavado de Motor</option>
+                                <option value="latoneria">Latonería y Pintura</option>
+                                <option value="sumidos">Sacar Sumidos (Sin dañar pintura)</option>
+                                <option value="polarizado">Polarizado de Vidrios</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Notas o Comentarios del Vehículo</label>
+                            <textarea rows="4" placeholder="Cuéntanos la marca de tu auto o detalles específicos..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-dorado" style="width: 100%;">Enviar Solicitud de Reserva</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Brillo Express - Medellín, Colombia. Todos los derechos reservados. Detailing & Estética Automotriz.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACCIÓN JAVASCRIPT: AGENDAMIENTO AUTOMÁTICO -->
+    <script>
+        function agendarServicio(idServicio) {
+            // 1. Buscamos el menú desplegable en el formulario
+            const selector = document.getElementById('select-servicio');
+            
+            // 2. Cambiamos el valor al servicio seleccionado
+            selector.value = idServicio;
+            
+            // 3. Desplazamos la pantalla suavemente hacia la sección de contacto
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
